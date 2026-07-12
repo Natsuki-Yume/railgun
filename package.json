@@ -27,7 +27,7 @@
   "build": {
     "appId": "com.natsuki-yume.railgun",
     "productName": "Railgun",
-    "icon": "assets/icon.png",
+    "icon": "assets/icon.ico",
     "asar": true,
     "asarUnpack": [
       "**/*.node",
