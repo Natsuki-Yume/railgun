@@ -1,0 +1,159 @@
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-link {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.settings-link:hover {
+  color: var(--text);
+}
+
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 18px;
+}
+
+.series-card {
+  display: block;
+}
+
+.series-card-poster {
+  position: relative;
+}
+
+.series-card:hover .poster-placeholder,
+.series-card:hover .poster-img {
+  outline: 2px solid var(--accent);
+}
+
+.series-card-title {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.series-card-franchise {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.cw-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.cw-card {
+  flex: 0 0 240px;
+}
+
+.cw-card-thumb-wrap {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+}
+
+.cw-card-thumb-wrap .ep-thumb-placeholder,
+.cw-card-thumb-wrap .ep-thumb-img {
+  border-radius: var(--radius);
+  transition: outline-color 0.15s ease;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+
+.cw-card-thumb-wrap:hover .ep-thumb-placeholder,
+.cw-card-thumb-wrap:hover .ep-thumb-img {
+  outline-color: var(--accent);
+}
+
+.cw-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.cw-badge-watched {
+  color: var(--watched);
+}
+
+.cw-card-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--text);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.cw-card-thumb-wrap:hover .cw-card-play-icon {
+  background: var(--accent);
+}
+
+.cw-card-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  border-radius: 0;
+  height: 3px;
+}
+
+.cw-card-info {
+  padding-top: 8px;
+  min-width: 0;
+}
+
+.cw-card-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cw-card-title:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.cw-card-episode {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

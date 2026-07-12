@@ -1,0 +1,482 @@
+:root {
+  --bg: #0b0b0f;
+  --bg-elevated: #16161d;
+  --bg-elevated-2: #1e1e28;
+  --text: #f2f2f5;
+  --text-muted: #9797a6;
+  --accent: #8b5cf6;
+  --started: #f5b942;
+  --watched: #4ade80;
+  --danger: #f87171;
+  --border: #2a2a35;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background: var(--bg-elevated-2);
+  color: var(--text);
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+h1 {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+h2 {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 20px 0 10px;
+}
+
+.view-loading, .view-error {
+  padding: 40px 16px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.view-error {
+  color: var(--danger);
+}
+
+.empty-state {
+  color: var(--text-muted);
+  padding: 20px;
+  text-align: center;
+  background: var(--bg-elevated);
+  border-radius: var(--radius);
+}
+
+.back-link {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  color: var(--text-muted);
+  padding: 14px 16px;
+}
+
+/* Layout */
+.dashboard, .series-detail {
+  padding: 12px 14px 40px;
+}
+
+.dashboard-header {
+  padding: 6px 0 4px;
+}
+
+/* Poster art */
+.poster-placeholder, .poster-img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius);
+  object-fit: cover;
+  display: block;
+}
+
+.poster-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-placeholder span {
+  font-size: 24px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ep-thumb-placeholder, .ep-thumb-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+}
+
+.ep-thumb-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ep-thumb-placeholder span {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Series grid */
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.series-card {
+  position: relative;
+  display: block;
+}
+
+.series-card-poster {
+  position: relative;
+}
+
+.series-card-title {
+  font-size: 12px;
+  margin-top: 6px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.series-card-franchise {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--started);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.progress-pill {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 4px;
+  line-height: 1.3;
+  z-index: 1;
+}
+
+.progress-pill-season {
+  font-size: 8px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Continue watching row */
+.cw-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.cw-row::-webkit-scrollbar {
+  display: none;
+}
+
+.cw-card {
+  flex: 0 0 auto;
+  width: 62vw;
+  max-width: 260px;
+  display: block;
+}
+
+.cw-card-thumb-wrap {
+  position: relative;
+}
+
+.cw-card-play-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.cw-badge {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--text);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.cw-badge-watched {
+  color: var(--watched);
+}
+
+.cw-card-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+.cw-card-info {
+  margin-top: 6px;
+}
+
+.cw-card-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cw-card-episode {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-elevated-2);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.state-started .progress-bar-fill {
+  background: var(--started);
+}
+
+.state-watched .progress-bar-fill {
+  background: var(--watched);
+}
+
+/* Series detail */
+.series-detail-header {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.series-detail-poster {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.series-detail-meta h1 {
+  font-size: 18px;
+}
+
+.series-detail-franchise {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.series-detail-episode-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.series-detail-synopsis {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+.season-switcher {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.season-tab {
+  flex: 0 0 auto;
+  background: var(--bg-elevated-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.season-tab.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.episode-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.episode-thumb-card {
+  display: block;
+}
+
+.episode-thumb-card.is-missing {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.episode-thumb-wrap {
+  position: relative;
+}
+
+.episode-thumb-number-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.episode-thumb-play-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.ep-thumb-watched-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ep-thumb-check {
+  color: var(--watched);
+  font-size: 22px;
+}
+
+.ep-thumb-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+.episode-thumb-label {
+  font-size: 11px;
+  margin-top: 6px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.tag {
+  font-size: 9px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+
+.tag-special {
+  background: var(--bg-elevated-2);
+  color: var(--text-muted);
+}
+
+.tag-missing {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--danger);
+}
+
+/* Token gate */
+.token-gate {
+  max-width: 380px;
+  margin: 20vh auto 0;
+  padding: 24px;
+  text-align: center;
+}
+
+.token-gate p {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.token-gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.token-gate-form input {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.token-gate-form button {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px;
+}

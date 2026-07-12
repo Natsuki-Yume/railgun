@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Raïlgun</title>
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/player.css" />
+</head>
+<body>
+  <div id="app-root"></div>
+  <!-- @jellyfin/libass-wasm (client-side libass rendering for ASS/SSA subtitles, see
+       docs/adr/0002) ships as a plain classic script that sets window.SubtitlesOctopus —
+       no ES module/bare-specifier imports to resolve, so a normal <script> tag is enough.
+       Loaded before app.js's module script (module scripts always execute after classic
+       ones regardless of position) so it's ready by the time player.js needs it. -->
+  <script src="/vendor/libass-wasm/subtitles-octopus.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

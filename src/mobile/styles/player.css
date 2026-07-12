@@ -1,0 +1,368 @@
+.player-view {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+.player-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+/* Overlay is a full-bleed flex column with pointer-events disabled by default so taps in
+   empty space fall through to the <video> beneath it (tap-to-toggle-play); each row
+   re-enables pointer-events on itself so its own buttons stay clickable. */
+.player-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.player-view.controls-hidden .player-overlay {
+  opacity: 0;
+}
+
+.player-topbar,
+.player-bottombar,
+.player-center {
+  pointer-events: auto;
+}
+
+.player-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: env(safe-area-inset-top, 12px) 14px 20px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent);
+  color: #fff;
+}
+
+.player-back {
+  font-size: 22px;
+  line-height: 1;
+  padding: 4px 8px;
+}
+
+.player-title {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.player-icon-btn {
+  background: transparent;
+  color: #fff;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.player-icon-btn:active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.player-center {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.player-center-btn {
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* Double-tap-to-seek zones flanking the center play button — see player.js setupTapZone.
+   touch-action: none stops mobile Chrome from treating rapid taps as a page-zoom gesture. */
+.player-tap-zone {
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.player-seek-flash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.player-seek-flash.visible {
+  opacity: 1;
+}
+
+.player-bottombar {
+  padding: 30px 14px calc(env(safe-area-inset-bottom, 0px) + 10px);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: #fff;
+}
+
+.player-seek-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.85);
+  flex-shrink: 0;
+  min-width: 32px;
+}
+
+.player-time-duration {
+  text-align: right;
+}
+
+.player-seek-wrap {
+  position: relative;
+  flex: 1;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.player-seek-track,
+.player-seek-buffered,
+.player-seek-played {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 3px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.player-seek-track {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.player-seek-buffered {
+  background: rgba(255, 255, 255, 0.35);
+  width: 0%;
+}
+
+.player-seek-played {
+  background: var(--accent);
+  width: 0%;
+}
+
+.player-seek {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  height: 20px;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.player-seek::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.player-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: -5px;
+}
+
+.player-seek::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.player-seek::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.player-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.player-spacer {
+  flex: 1;
+}
+
+.player-settings-panel {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 12px) + 44px);
+  right: 12px;
+  z-index: 6;
+  pointer-events: auto;
+  background: rgba(20, 20, 26, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 160px;
+  max-width: 220px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.player-settings-panel.hidden {
+  display: none;
+}
+
+.player-settings-section + .player-settings-section {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.player-settings-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.player-settings-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.player-settings-option {
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  font-size: 13px;
+  padding: 7px 8px;
+  border-radius: 6px;
+}
+
+.player-settings-option:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.player-settings-option.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.player-spinner {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.player-spinner.hidden {
+  display: none;
+}
+
+.player-spinner-ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  animation: player-spin 0.8s linear infinite;
+}
+
+@keyframes player-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Skip intro / skip outro / next episode — deliberately outside .player-overlay so they
+   stay visible even while the general controls are auto-hidden (they're tied to *where in
+   the episode you are*, not to general playback chrome). */
+.player-context-actions {
+  position: absolute;
+  right: 14px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.player-context-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(20, 20, 26, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.player-context-btn.hidden {
+  display: none;
+}
+
+.player-context-btn:active {
+  background: rgba(40, 40, 50, 0.9);
+}
+
+.player-next-episode {
+  background: var(--accent);
+  border-color: transparent;
+}

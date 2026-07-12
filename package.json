@@ -1,0 +1,66 @@
+{
+  "name": "railgun",
+  "version": "1.0.0",
+  "description": "Self-hosted, streaming-site-style dashboard for tracking watch progress across any local video library (anime, TV, home videos), with MPV integration and optional phone/LAN streaming.",
+  "private": true,
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electronmon .",
+    "postinstall": "electron-rebuild -f -w better-sqlite3",
+    "smoketest": "electron scripts/smoketest.js",
+    "dist": "electron-builder"
+  },
+  "author": "Natsuki-Yume",
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.0",
+    "electron": "^42.6.1",
+    "electron-builder": "^26.15.3",
+    "electronmon": "^2.0.4"
+  },
+  "dependencies": {
+    "@jellyfin/libass-wasm": "^4.2.4",
+    "better-sqlite3": "^12.11.1",
+    "chokidar": "^5.0.0",
+    "express": "^5.2.1"
+  },
+  "build": {
+    "appId": "com.natsuki-yume.railgun",
+    "productName": "Railgun",
+    "icon": "assets/icon.png",
+    "asar": true,
+    "asarUnpack": [
+      "**/*.node",
+      "node_modules/better-sqlite3/**/*"
+    ],
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!scripts/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
